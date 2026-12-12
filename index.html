@@ -11,18 +11,18 @@
 <meta property="og:url" content="https://readync.github.io/">
 <link rel="icon" href="media/favicon.png">
 <title>Readync</title>
-<meta name="claude:search" content="The website for Readync, a free open-source Android app that sends e-reader progress, highlights and ratings to Goodreads, StoryGraph, Hardcover, Fable, Pagebound and Seekquel. A dark plum landing page with bright risograph ink circles, a phone playing the app, a by-hand versus automatic comparison, feature screens, install steps and a FAQ. Also an app homepage or product site.">
+<meta name="claude:search" content="The website for Readync, a free open-source Android app that sends e-reader progress, highlights and ratings to Goodreads, StoryGraph, Hardcover, Fable, Pagebound and Seekquel. A dark plum landing page with risograph ink circles, a tilting phone, a live sync diagram you can tap, a by-hand versus automatic race, a scrolling feature tour, install steps, a FAQ with a link to report problems on GitHub, and buttons to buy the developer a coffee or sponsor on GitHub. Also an app homepage or product site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=Literata:opsz,wght@7..72,400;7..72,500&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: an app's home page, confident and warm, made for readers
-   IDEA a risograph-printed zine cover: spot inks on grained plum paper, like the app itself
-   PICTURE a phone playing the app's own reel, sitting on overlapping halftone ink circles
+   IDEA a risograph-printed zine that comes alive: spot inks, a red ribbon, pages that sync themselves
+   PICTURE a phone tilting over halftone ink circles while sync notes pop around it; then a live sync diagram
    COLOUR plum ground (warm paper by day), cream ink, red/pink/yellow/teal/periwinkle spot inks
    TYPE Bodoni Moda 900 display + Literata text, Inter for buttons and chips
-   LAYOUT laptop: title left, phone and inks right; phone: title, phone, buttons */
-:root{color-scheme:light dark;--bg:light-dark(#F6EFE4,#1A1216);--bg2:light-dark(#EDE3D4,#251A1F);--ink:light-dark(#22161B,#F2E7D8);--dim:light-dark(#6B5A60,#B9A99A);--line:light-dark(#D9CCBA,#3A2C32);--red:#FF4F5E;--pink:#FF7AC0;--yel:#FFBF1F;--teal:#22C3B0;--blue:#8EA2FF;--on:#1A1216}
+   LAYOUT laptop: title left, phone right; features as a sticky phone beside scrolling steps; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#F6EFE4,#1A1216);--bg2:light-dark(#EDE3D4,#251A1F);--ink:light-dark(#22161B,#F2E7D8);--dim:light-dark(#6B5A60,#B9A99A);--line:light-dark(#D9CCBA,#3A2C32);--red:#FF4F5E;--pink:#FF7AC0;--yel:#FFBF1F;--teal:#22C3B0;--blue:#8EA2FF;--on:#1A1216;--ease:cubic-bezier(.16,1,.3,1)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -30,84 +30,155 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
 a{color:inherit}
 img,video{display:block;max-width:100%}
-.band{padding-block:clamp(44px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(48px,7vw,110px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1200px;margin:0 auto}
+.alt{background:var(--bg2)}
 h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:900;line-height:1.04;letter-spacing:-.01em;margin:0;font-optical-sizing:none}
-h2{font-size:clamp(34px,4.6vw,56px)}
+h2{font-size:clamp(34px,4.6vw,58px)}
 h3{font-size:26px}
 .lead{font-size:clamp(18px,1.6vw,21px);color:var(--dim);max-width:34em}
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-block:12px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-nav .wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.progress{position:fixed;top:0;left:0;height:4px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(var(--p,0));z-index:20}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-block:12px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav .wrap{display:flex;align-items:center;gap:22px}
 .mark{display:flex;align-items:center;gap:10px;font:900 26px "Bodoni Moda",serif;text-decoration:none;font-optical-sizing:none}
 .mark img{width:34px;height:34px;border-radius:9px}
-nav .links{display:flex;gap:20px;margin-left:auto;font:600 15px Inter,sans-serif}
-nav .links a{text-decoration:none;color:var(--dim)}
+nav .links{display:flex;gap:22px;margin-left:auto;font:600 15px Inter,sans-serif}
+nav .links a{text-decoration:none;color:var(--dim);position:relative}
+nav .links a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--ease)}
 nav .links a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:700 16px Inter,sans-serif;text-decoration:none;border:2px solid transparent;transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+nav .links a:hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font:700 16px Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.btn:hover{box-shadow:0 10px 0 -4px color-mix(in srgb,var(--red) 40%,transparent)}
+.btn:active{transform:scale(.94)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .btn.main{background:var(--red);color:var(--on)}
-.btn.alt{border-color:var(--line);color:var(--ink)}
-.btn.small{min-height:38px;padding:0 16px;font-size:14px}
+.btn.ghost{border-color:var(--line);color:var(--ink);background:none}
+.btn.small{min-height:40px;padding:0 18px;font-size:14px;margin-left:8px}
+.hero{overflow-x:clip}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center}
-.hero h1{font-size:clamp(52px,7.4vw,104px);position:relative;padding-top:18px}
-.hero h1 .rib{position:absolute;left:.16em;top:-200px;width:.26em;height:calc(200px + .2em);background:var(--red);clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%)}
-.hero .tag{font:700 clamp(24px,2.6vw,34px)/1.2 "Bodoni Moda",serif;margin:18px 0 14px;font-optical-sizing:none}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 14px}
+.hero h1{font-size:clamp(56px,8vw,112px);position:relative;padding-top:20px;display:flex}
+.hero h1 span{display:inline-block;animation:rise .9s var(--ease) both;animation-delay:calc(.25s + var(--i)*.05s)}
+.rib{position:absolute;left:.12em;top:-260px;width:.26em;height:calc(260px + .22em);background:var(--red);clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);animation:drop 1.1s var(--ease) .1s both}
+@keyframes rise{from{transform:translateY(.6em);opacity:0}to{transform:none;opacity:1}}
+@keyframes drop{from{transform:translateY(-100%)}to{transform:none}}
+.hero .tag{font:700 clamp(24px,2.6vw,34px)/1.2 "Bodoni Moda",serif;margin:18px 0 14px;font-optical-sizing:none;animation:rise .9s var(--ease) .6s both}
+.hero .lead{animation:rise .9s var(--ease) .7s both}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 14px;animation:rise .9s var(--ease) .8s both}
 .fine{font:600 14px Inter,sans-serif;color:var(--dim)}
-.stage{position:relative;min-height:600px;display:grid;place-items:center;overflow:hidden}
-.ink{position:absolute;border-radius:50%;background-image:radial-gradient(rgba(26,18,22,.3) 1.5px,transparent 1.9px);background-size:10px 10px;opacity:.92}
-.phone{position:relative;width:min(300px,70vw);border-radius:40px;background:#0C090A;padding:10px;box-shadow:0 0 0 2px #3A2C32,0 40px 80px rgba(0,0,0,.45)}
-.phone video,.phone img{border-radius:30px;width:100%;aspect-ratio:9/16;object-fit:cover;background:#1A1216}
+.stage{position:relative;min-height:620px;display:grid;place-items:center;perspective:1200px}
+.ink{position:absolute;border-radius:50%;background-image:radial-gradient(rgba(26,18,22,.3) 1.5px,transparent 1.9px);background-size:10px 10px;opacity:.93;translate:calc(var(--mx,0)*var(--d)*1px) calc(var(--my,0)*var(--d)*1px);animation:float 9s ease-in-out infinite alternate,pop 1.2s var(--ease) both;transition:translate .6s var(--ease)}
+.ink:nth-child(2){animation-duration:11s,1.2s;animation-delay:0s,.15s}
+.ink:nth-child(3){animation-duration:8s,1.2s;animation-delay:0s,.3s}
+.ink:nth-child(4){animation-duration:12s,1.2s;animation-delay:0s,.45s}
+@keyframes float{from{transform:translate(0,0) scale(1)}to{transform:translate(14px,-18px) scale(1.04)}}
+@keyframes pop{from{scale:0}to{scale:1}}
+.phone{position:relative;width:min(300px,68vw);border-radius:42px;background:#0C090A;padding:10px;box-shadow:0 0 0 2px #3A2C32,0 40px 80px rgba(0,0,0,.45);transform:rotateY(calc(var(--mx,0)*8deg)) rotateX(calc(var(--my,0)*-6deg));transition:transform .5s var(--ease);animation:rise 1.2s var(--ease) .35s both}
+.phone video,.phone img{border-radius:32px;width:100%;aspect-ratio:9/16;object-fit:cover;background:#1A1216}
+.toast{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:16px;background:var(--bg);border:1px solid var(--line);box-shadow:0 14px 30px rgba(0,0,0,.22);font:600 14px Inter,sans-serif;white-space:nowrap;opacity:0;transform:translateY(14px) scale(.9);transition:opacity .45s var(--ease),transform .45s var(--ease);z-index:2}
+.toast.on{opacity:1;transform:none}
+.toast i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font:900 15px Inter,sans-serif;font-style:normal;color:var(--on)}
+.toast b{display:block;font-weight:800}
+.toast small{color:var(--dim);font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{display:inline-flex;align-items:center;padding:7px 16px;border-radius:999px;color:var(--on);font:700 15px Inter,sans-serif;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;color:var(--on);font:700 15px Inter,sans-serif;white-space:nowrap;border:0;cursor:default}
 .src{background:var(--bg2);color:var(--ink);border:1px solid var(--line)}
-.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:28px;align-items:center;margin-top:36px}
-.flow .hub{width:96px;height:96px;border-radius:24px;box-shadow:0 0 0 10px color-mix(in srgb,var(--red) 18%,transparent)}
-.flow h3{font:600 14px Inter,sans-serif;color:var(--dim);margin-bottom:12px}
-.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:36px}
-.panel{background:var(--bg2);border:2px solid var(--line);border-radius:24px;padding:26px 28px}
-.panel.win{border-color:var(--red)}
+.diagram{position:relative;margin-top:40px;height:520px;border:1px solid var(--line);border-radius:28px;background:var(--bg)}
+.diagram svg{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;transform:translate(-50%,-50%);transition:transform .3s var(--ease)}
+.node.hit{transform:translate(-50%,-50%) scale(1.12)}
+button.chip{cursor:pointer;font-family:Inter,sans-serif}
+button.src:hover{border-color:var(--ink)}
+.hub img{width:110px;height:110px;border-radius:28px;box-shadow:0 0 0 calc(10px + var(--pulse,0)*16px) color-mix(in srgb,var(--red) 22%,transparent);transition:box-shadow .3s var(--ease)}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:16px;font:600 14px Inter,sans-serif;color:var(--dim)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:6px;background:var(--c);margin-right:8px;vertical-align:-1px}
+.hint{font:600 14px Inter,sans-serif;color:var(--dim);margin-top:10px}
+.race{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:36px}
+.panel{background:var(--bg2);border:2px solid var(--line);border-radius:26px;padding:26px 28px;transition:border-color .4s,transform .4s var(--ease)}
+.panel.win{border-color:var(--red);transform:translateY(-4px)}
 .panel p{margin:4px 0 16px;color:var(--dim)}
-.row{display:grid;grid-template-columns:8.5em 5.5em 28px;gap:12px;align-items:center;margin-top:10px}
-.row .box{height:38px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);font:700 16px Inter,sans-serif;display:flex;align-items:center;padding:0 12px}
-.row .ok{width:28px;height:28px;border-radius:50%;background:var(--teal);color:var(--on);display:grid;place-items:center;font:900 15px Inter,sans-serif}
-.row.wait{opacity:.4}
-.row.wait .ok{visibility:hidden}
+.row{display:grid;grid-template-columns:8.5em minmax(0,6em) 30px;gap:12px;align-items:center;margin-top:10px;transition:opacity .3s}
+.row .box{height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font:700 17px Inter,sans-serif;display:flex;align-items:center;padding:0 12px;transition:border-color .2s}
+.row.typing .box{border-color:var(--ink)}
+.row.typing .box::after{content:"";width:2px;height:22px;background:var(--ink);margin-left:2px;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.row .ok{width:30px;height:30px;border-radius:50%;background:var(--teal);color:var(--on);display:grid;place-items:center;font:900 15px Inter,sans-serif;transform:scale(0);transition:transform .45s var(--ease)}
+.row.done .ok{transform:scale(1)}
 .tally{margin-top:18px;font:700 15px Inter,sans-serif;color:var(--dim)}
 .win .tally{color:var(--teal)}
-.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
-.feat{background:var(--bg2);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
-.feat .shot{height:330px;overflow:hidden;padding:22px 22px 0;background:var(--c)}
-.feat .shot img{width:72%;margin:0 auto;border-radius:20px 20px 0 0;box-shadow:0 -6px 30px rgba(0,0,0,.25)}
-.feat .txt{padding:20px 24px 26px}
-.feat .txt p{margin:8px 0 0;color:var(--dim);font-size:16px}
+.racebar{display:flex;align-items:center;gap:16px;margin-top:22px;flex-wrap:wrap}
+.tour{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;margin-top:30px}
+.tour .sticky{position:sticky;top:90px;height:calc(100svh - 120px);max-height:760px;display:grid;place-items:center}
+.tour .disc{position:absolute;width:min(480px,90%);aspect-ratio:1;border-radius:50%;background:var(--c,var(--red));background-image:radial-gradient(rgba(26,18,22,.28) 1.5px,transparent 1.9px);background-size:10px 10px;transition:background-color .6s var(--ease)}
+.tour .phone{animation:none;width:min(290px,80%)}
+.screens{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:9/19.5;background:#1A1216}
+.screens img{position:absolute;inset:0;width:100%;height:auto;opacity:0;transform:translateY(8%) scale(1.03);transition:opacity .6s var(--ease),transform .8s var(--ease);border-radius:0}
+.screens img.on{opacity:1;transform:none}
+.step{min-height:56svh;display:flex;flex-direction:column;justify-content:center;padding-block:30px;opacity:.28;transition:opacity .5s var(--ease)}
+.step.on{opacity:1}
+.step .bar{width:64px;height:8px;border-radius:4px;background:var(--c);margin-bottom:22px}
+.step h3{font-size:clamp(32px,3.6vw,48px)}
+.step p{color:var(--dim);font-size:19px;max-width:26em}
+.step img{display:none}
+.tournav{display:none;gap:10px;margin-top:16px;align-items:center}
+.tournav button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 20px Inter,sans-serif;cursor:pointer}
+.tournav button:active{transform:scale(.92)}
 .film{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:center}
 .film video{width:100%;border-radius:18px;aspect-ratio:16/9;background:#1A1216}
-.works{margin-top:22px;font-size:16px;color:var(--dim);max-width:60em}
+.marquee{overflow:hidden;margin-top:30px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;gap:12px;width:max-content;animation:slide 50s linear infinite;padding-block:6px}
+.marquee.rev .track{animation-direction:reverse;animation-duration:60s}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.track .chip{font-size:17px;padding:10px 20px}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:36px;counter-reset:s}
-.step{border-top:3px solid var(--ink);padding-top:16px}
-.step::before{counter-increment:s;content:counter(s);font:900 44px/1 "Bodoni Moda",serif;display:block;margin-bottom:8px;font-optical-sizing:none}
-.step p{margin:6px 0 0;color:var(--dim);font-size:16px}
+.istep{border-top:3px solid var(--ink);padding-top:16px}
+.istep::before{counter-increment:s;content:counter(s);font:900 52px/1 "Bodoni Moda",serif;display:block;margin-bottom:8px;color:var(--red);font-optical-sizing:none}
+.istep p{margin:6px 0 0;color:var(--dim);font-size:16px}
 .faq{max-width:820px;margin-top:28px}
-details{border-bottom:1px solid var(--line);padding:16px 0}
+details{border-bottom:1px solid var(--line);padding:18px 0;interpolate-size:allow-keywords}
+details::details-content{height:0;overflow:clip;transition:height .45s var(--ease),content-visibility .45s allow-discrete}
+details[open]::details-content{height:auto}
 summary{cursor:pointer;font:700 19px Literata,serif;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::after{content:"+";font:700 24px Inter,sans-serif;color:var(--red)}
-details[open] summary::after{content:"\2212"}
-details p{color:var(--dim);margin:10px 0 0}
-.end{text-align:left;background:var(--red);color:var(--on)}
-.end .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
-.end h2{max-width:14em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:700 26px/1 Inter,sans-serif;color:var(--red);transition:transform .35s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--dim);margin:12px 0 0}
+.end{background:var(--red);color:var(--on);position:relative;overflow:hidden}
+.end .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;position:relative}
+.end h2{max-width:13em}
 .end .btn.main{background:var(--on);color:#F2E7D8}
+.end .big{position:absolute;right:-4%;bottom:-38%;width:420px;aspect-ratio:1;border-radius:50%;background:var(--yel);background-image:radial-gradient(rgba(26,18,22,.25) 1.5px,transparent 1.9px);background-size:10px 10px;opacity:.9}
+.support .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.support .btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.coffee{background:#FFDD00;color:#1A1216}
+.btn.sponsor{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.btn.sponsor svg{color:#DB61A2}
+.btn.sponsor:hover svg{animation:beat .8s var(--ease)}
+.btn.coffee:hover svg{animation:tilt .6s var(--ease)}
+@keyframes beat{30%{transform:scale(1.3)}60%{transform:scale(.95)}}
+@keyframes tilt{40%{transform:rotate(-14deg)}}
+@media(max-width:900px){.support .wrap{grid-template-columns:minmax(0,1fr)}}
+.help{margin-top:34px;max-width:820px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 28px;align-items:center;padding:26px 28px;border-radius:24px;border:2px dashed var(--line);background:var(--bg)}
+.help h3{font-size:28px}
+.help p{margin:6px 0 0;color:var(--dim);font-size:16px}
+.help .btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn.issue{background:var(--ink);color:var(--bg)}
+@media(max-width:700px){.help{grid-template-columns:minmax(0,1fr)}}
 footer{font:500 14px Inter,sans-serif;color:var(--dim)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
-@media(max-width:900px){.hero .wrap,.film{grid-template-columns:minmax(0,1fr)}.stage{min-height:520px}.feats{grid-template-columns:repeat(2,minmax(0,1fr))}nav .links a.hide{display:none}}
-@media(max-width:640px){.vs,.feats,.steps{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr)}.flow .hub{margin:0 auto}.stage{min-height:460px}.row{grid-template-columns:7.5em 1fr 28px}nav .links{display:none}.feat .shot{height:280px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@supports (animation-timeline:view()){
+  .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+}
+@media(max-width:900px){.hero .wrap,.film{grid-template-columns:minmax(0,1fr)}.stage{min-height:560px}.tour{grid-template-columns:minmax(0,1fr)}.tour .sticky{display:none}#steps{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px);padding-bottom:6px;scrollbar-width:none}#steps::-webkit-scrollbar{display:none}.step{flex:0 0 min(300px,80%);scroll-snap-align:start;min-height:0;opacity:1;padding:20px;border-radius:24px;background:var(--bg);overflow:hidden;justify-content:flex-start}.step .bar{margin-bottom:14px}.step h3{font-size:26px}.step p{font-size:16px;margin:8px 0 0}.step img{display:block;order:-1;width:100%;height:230px;object-fit:cover;object-position:top;border-radius:16px;margin:0 0 16px;box-shadow:0 10px 24px rgba(0,0,0,.25)}.tournav{display:flex}nav .links a.hide{display:none}.diagram{height:620px}}
+@media(max-width:640px){.race,.steps{grid-template-columns:minmax(0,1fr)}.stage{min-height:500px}.row{grid-template-columns:7.5em minmax(0,1fr) 30px}nav .links{display:none}.toast{font-size:12px}.diagram{height:700px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.toast{opacity:1;transform:none}.track{flex-wrap:wrap;width:auto}.track [aria-hidden]{display:none}}
 </style>
 
 </head>
 <body>
+<div class="progress" id="prog" aria-hidden="true"></div>
+
 <nav>
   <div class="wrap">
     <a class="mark" href="#top"><img src="media/icon-192.png" alt="">Readync</a>
@@ -116,69 +187,66 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       <a href="#features">Features</a>
       <a href="#install" class="hide">Install</a>
       <a href="#faq">FAQ</a>
+      <a href="#support" class="hide">Support</a>
     </div>
-    <a class="btn main small" href="https://github.com/PrithirajN/Readync/releases/latest">Download</a>
+    <a class="btn main small" href="https://github.com/PrithirajN/Readync/releases/latest/download/Readync.apk">Download</a>
   </div>
 </nav>
 
 <header class="band hero" id="top">
   <div class="wrap">
     <div>
-      <h1><span class="rib" aria-hidden="true"></span>Readync</h1>
+      <h1 aria-label="Readync"><span class="rib" aria-hidden="true"></span><span style="--i:0">R</span><span style="--i:1">e</span><span style="--i:2">a</span><span style="--i:3">d</span><span style="--i:4">y</span><span style="--i:5">n</span><span style="--i:6">c</span></h1>
       <p class="tag">Read anywhere. Every tracker keeps up.</p>
       <p class="lead">Progress, highlights, ratings and reviews from your e-reader, paper books and web novels, sent to all your book trackers in the background. You never type a page number again.</p>
       <div class="ctas">
-        <a class="btn main" href="https://github.com/PrithirajN/Readync/releases/latest">Download the APK</a>
-        <a class="btn alt" href="https://github.com/PrithirajN/Readync">See the code</a>
+        <a class="btn main" href="https://github.com/PrithirajN/Readync/releases/latest/download/Readync.apk">Download the APK</a>
+        <a class="btn ghost" href="https://github.com/PrithirajN/Readync">See the code</a>
       </div>
-      <p class="fine">Free, no ads, nothing locked, open source. Android 8.0 and up.</p>
+      <p class="fine">Free, no ads, nothing locked, open source. Android 8.0 and up. <a href="https://github.com/PrithirajN/Readync/releases/latest">Release notes and all versions</a></p>
     </div>
-    <div class="stage" aria-hidden="true">
-      <div class="ink" style="background-color:var(--teal);width:380px;height:380px;right:-6%;top:2%"></div>
-      <div class="ink" style="background-color:var(--yel);width:300px;height:300px;left:4%;bottom:4%"></div>
-      <div class="ink" style="background-color:var(--pink);width:170px;height:170px;left:12%;top:6%"></div>
-      <div class="ink" style="background-color:var(--blue);width:210px;height:210px;right:2%;bottom:-2%"></div>
-      <div class="phone">
-        <video src="media/reel.mp4" poster="media/reel-poster.jpg" autoplay muted loop playsinline></video>
-      </div>
+    <div class="stage" id="stage">
+      <div class="ink" style="--d:-18;background-color:var(--teal);width:380px;height:380px;right:-6%;top:2%"></div>
+      <div class="ink" style="--d:14;background-color:var(--yel);width:300px;height:300px;left:2%;bottom:4%"></div>
+      <div class="ink" style="--d:24;background-color:var(--pink);width:170px;height:170px;left:12%;top:6%"></div>
+      <div class="ink" style="--d:-10;background-color:var(--blue);width:210px;height:210px;right:2%;bottom:-2%"></div>
+      <div class="phone"><video src="media/reel.mp4" poster="media/reel-poster.jpg" autoplay muted loop playsinline aria-label="Readync in use"></video></div>
+      <div class="toast" id="t0" style="left:-2%;top:18%"><i style="background:var(--red)">✓</i><span><b>Hardcover</b><small>Middlemarch, page 299</small></span></div>
+      <div class="toast" id="t1" style="right:-3%;top:42%"><i style="background:var(--yel)">“</i><span><b>Highlight sent</b><small>to StoryGraph and Readwise</small></span></div>
+      <div class="toast" id="t2" style="left:0;bottom:14%"><i style="background:var(--pink)">★</i><span><b>Goodreads</b><small>Rated 5 stars</small></span></div>
     </div>
   </div>
 </header>
 
-<section class="band" id="how" style="background:var(--bg2)">
+<section class="band alt" id="how">
   <div class="wrap">
-    <h2>One read. Every tracker.</h2>
-    <p class="lead">Readync runs on your phone and talks to each service directly with your own sign-in. Nothing goes through a server of ours.</p>
-    <div class="flow">
-      <div>
-        <h3>You read on</h3>
-        <div class="chips">
-          <span class="chip src">CrossPoint</span><span class="chip src">KOReader</span><span class="chip src">Moon+ Reader</span><span class="chip src">Kobo</span><span class="chip src">Paper books</span><span class="chip src">Web novels</span><span class="chip src">Audiobookshelf</span>
-        </div>
-      </div>
-      <img class="hub" src="media/icon-192.png" alt="Readync">
-      <div>
-        <h3>Your trackers get it</h3>
-        <div class="chips">
-          <span class="chip" style="background:var(--red)">Hardcover</span><span class="chip" style="background:var(--pink)">Goodreads</span><span class="chip" style="background:var(--yel)">StoryGraph</span><span class="chip" style="background:var(--teal)">Fable</span><span class="chip" style="background:var(--blue)">Pagebound</span><span class="chip" style="background:var(--red)">Seekquel</span>
-        </div>
-      </div>
+    <h2 class="reveal">One read. Every tracker.</h2>
+    <p class="lead reveal">Readync runs on your phone and talks to each service directly with your own sign-in. Nothing goes through a server of ours.</p>
+    <div class="diagram" id="dia">
+      <svg id="wires" aria-hidden="true"></svg>
     </div>
+    <div class="legend"><span style="--c:var(--teal)">progress</span><span style="--c:var(--yel)">highlights</span><span style="--c:var(--pink)">ratings and reviews</span></div>
+    <p class="hint">Tap a reading source to send from it.</p>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2>Six trackers. One page number.</h2>
-    <div class="vs" id="vs"></div>
+    <h2 class="reveal">Six trackers. One page number.</h2>
+    <div class="race" id="race"></div>
+    <div class="racebar"><button class="btn main" id="go" type="button">Turn to page 299</button><span class="fine" id="clock">By hand: 0.0 s &nbsp; With Readync: 0.0 s</span></div>
   </div>
 </section>
 
-<section class="band" id="features" style="background:var(--bg2)">
+<section class="band alt" id="features">
   <div class="wrap">
-    <h2>More than a sync</h2>
-    <p class="lead">Everything you read, in one place, with a few things to enjoy along the way.</p>
-    <div class="feats" id="feats"></div>
+    <h2 class="reveal">More than a sync</h2>
+    <p class="lead reveal">Everything you read, in one place, with a few things to enjoy along the way.</p>
+    <div class="tour">
+      <div class="sticky" aria-hidden="true"><div class="disc" id="disc"></div><div class="phone"><div class="screens" id="screens"></div></div></div>
+      <div id="steps"></div>
+    </div>
+    <div class="tournav"><button type="button" id="prev" aria-label="Previous feature">‹</button><button type="button" id="next" aria-label="Next feature">›</button><span class="fine">Swipe for more</span></div>
   </div>
 </section>
 
@@ -186,70 +254,210 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   <div class="wrap film">
     <video src="media/promo.mp4" poster="media/promo-poster.jpg" controls preload="none" playsinline></video>
     <div>
-      <h2>See it in 45 seconds</h2>
+      <h2 class="reveal">See it in 45 seconds</h2>
       <p class="lead">Every screen in the film comes from the app's built-in sample library of public-domain classics. Open it on first launch and look around before connecting anything.</p>
     </div>
   </div>
 </section>
 
-<section class="band" style="background:var(--bg2)">
-  <div class="wrap">
-    <h2>Works with what you already use</h2>
-    <p class="works">Hardcover, Goodreads, StoryGraph, Fable, Pagebound, Seekquel, LibraryThing, Literal, BookWyrm, Open Library, CrossPoint, KOReader, Moon+ Reader, Librera, Kobo, PocketBook, Google Play Books, Readest, Audiobookshelf, Jellyfin, Plex, Kavita, Komga, Calibre-Web, Readwise, Notion, Obsidian, Logseq, AnkiDroid, Threads, Bluesky, Mastodon and <a href="https://github.com/PrithirajN/Readync#supported-services">more</a>.</p>
+<section class="band alt" style="padding-inline:0">
+  <div class="wrap" style="padding-inline:max(5vw,16px)">
+    <h2 class="reveal">Works with what you already use</h2>
   </div>
+  <div class="marquee"><div class="track" id="m1"></div></div>
+  <div class="marquee rev"><div class="track" id="m2"></div></div>
+  <div class="wrap" style="padding-inline:max(5vw,16px)"><p class="fine" style="margin-top:18px">And <a href="https://github.com/PrithirajN/Readync#supported-services">more</a>.</p></div>
 </section>
 
 <section class="band" id="install">
   <div class="wrap">
-    <h2>Install in a minute</h2>
+    <h2 class="reveal">Install in a minute</h2>
     <div class="steps">
-      <div class="step"><h3>Download</h3><p>Open the <a href="https://github.com/PrithirajN/Readync/releases/latest">latest release</a> on your phone and download Readync.apk under Assets.</p></div>
-      <div class="step"><h3>Install</h3><p>Open the file. If Android asks, allow installs from your browser.</p></div>
-      <div class="step"><h3>Connect</h3><p>Add where you read and link your trackers under Sync. The first sync starts straight away.</p></div>
+      <div class="istep reveal"><h3>Download</h3><p>Tap <a href="https://github.com/PrithirajN/Readync/releases/latest/download/Readync.apk">Download</a> on your phone. Readync.apk comes from the <a href="https://github.com/PrithirajN/Readync/releases/latest">latest release</a>.</p></div>
+      <div class="istep reveal"><h3>Install</h3><p>Open the file. If Android asks, allow installs from your browser.</p></div>
+      <div class="istep reveal"><h3>Connect</h3><p>Add where you read and link your trackers under Sync. The first sync starts straight away.</p></div>
     </div>
     <p class="fine" style="margin-top:26px">Moving phones? Scheduled backups, locked with your password, let a new phone carry on exactly where the old one was. For automatic updates, add Readync to <a href="https://github.com/ImranR98/Obtainium">Obtainium</a> from Sync, App update, Set up in Obtainium.</p>
   </div>
 </section>
 
-<section class="band" id="faq" style="background:var(--bg2)">
+<section class="band alt" id="faq">
   <div class="wrap">
-    <h2>Questions</h2>
+    <h2 class="reveal">Questions</h2>
     <div class="faq" id="faqs"></div>
+    <div class="help reveal">
+      <div>
+        <h3>Something not working?</h3>
+        <p>Open an issue on GitHub and say what happened. If you can, attach the file from Sync › Log › Share diagnostics in the app. It shows what Readync saw, never your passwords or sign-ins.</p>
+      </div>
+      <div class="btns">
+        <a class="btn issue" href="https://github.com/PrithirajN/Readync/issues/new?title=Problem%3A%20&body=What%20happened%3A%0A%0AWhat%20you%20expected%3A%0A%0AReadync%20version%3A%0A%0APhone%20and%20Android%20version%3A%0A"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16Zm-1 3v7h2V7h-2Zm0 9v2h2v-2h-2Z"/></svg>Report a problem</a>
+        <a class="btn ghost" href="https://github.com/PrithirajN/Readync/issues/new?title=Idea%3A%20">Suggest an idea</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band support" id="support">
+  <div class="wrap">
+    <div>
+      <h2 class="reveal">Free, and made by one person</h2>
+      <p class="lead">No ads, no subscription, nothing locked. If Readync saves you time, a coffee or a sponsorship helps keep it going. It doesn't unlock anything.</p>
+    </div>
+    <div class="btns">
+      <a class="btn coffee" href="https://buymeacoffee.com/prithi"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Zm13 1h1.5a2.5 2.5 0 0 1 0 5H17v-1.6h1.5a.9.9 0 0 0 0-1.8H17V9ZM3 20h15v1.6H3V20ZM8 3.5c.8.8.8 1.7 0 2.5M11 2.5c.8.8.8 1.7 0 2.5M14 3.5c.8.8.8 1.7 0 2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Buy me a coffee</a>
+      <a class="btn sponsor" href="https://github.com/sponsors/PrithirajN"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21Z"/></svg>Sponsor on GitHub</a>
+    </div>
   </div>
 </section>
 
 <section class="band end">
+  <div class="big" aria-hidden="true"></div>
   <div class="wrap">
-    <h2>Your next page turn updates everything.</h2>
-    <a class="btn main" href="https://github.com/PrithirajN/Readync/releases/latest">Download Readync</a>
+    <h2 class="reveal">Your next page turn updates everything.</h2>
+    <a class="btn main" href="https://github.com/PrithirajN/Readync/releases/latest/download/Readync.apk">Download Readync</a>
   </div>
 </section>
 
 <footer class="band" style="padding-block:28px">
   <div class="wrap">
     <span>Readync is MIT licensed and isn't affiliated with any of the services it works with.</span>
-    <span><a href="https://github.com/PrithirajN/Readync">GitHub</a> &nbsp; <a href="https://buymeacoffee.com/prithi">Buy me a coffee</a></span>
+    <span><a href="https://github.com/PrithirajN/Readync">GitHub</a> &nbsp; <a href="https://github.com/PrithirajN/Readync/issues">Report a problem</a> &nbsp; <a href="https://buymeacoffee.com/prithi">Buy me a coffee</a> &nbsp; <a href="https://github.com/sponsors/PrithirajN">Sponsor on GitHub</a></span>
   </div>
 </footer>
 
 <script>
 {
-  const T = [["Hardcover","var(--red)"],["Goodreads","var(--pink)"],["StoryGraph","var(--yel)"],["Fable","var(--teal)"],["Pagebound","var(--blue)"],["Seekquel","var(--red)"]];
-  const row = (t, i, done) => `<div class="row${done ? "" : " wait"}"><span class="chip" style="background:${t[1]}">${t[0]}</span><span class="box">${done ? "299" : ""}</span><span class="ok">✓</span></div>`;
-  document.getElementById("vs").innerHTML =
-    `<div class="panel"><h3>By hand</h3><p>Open each app, find the book, type the page.</p>${T.map((t, i) => row(t, i, i < 2)).join("")}<div class="tally">2 of 6 done, and the evening's gone</div></div>` +
-    `<div class="panel win"><h3>With Readync</h3><p>You turned to page 299. That's it.</p>${T.map((t, i) => row(t, i, true)).join("")}<div class="tally">6 of 6 done, while you read</div></div>`;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = id => document.getElementById(id);
+  const T = [["Hardcover","--red"],["Goodreads","--pink"],["StoryGraph","--yel"],["Fable","--teal"],["Pagebound","--blue"],["Seekquel","--red"]];
+  const S = [["CrossPoint","--teal"],["KOReader","--yel"],["Paper books","--red"],["Web novels","--pink"],["Moon+ Reader","--blue"]];
+  const KIND = ["--teal","--yel","--pink"];
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 
+  /* scroll progress ribbon */
+  const prog = $("prog");
+  const onScroll = () => { const h = document.documentElement; prog.style.setProperty("--p", h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)); };
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  /* hero: pointer parallax + tilt, rotating sync notes */
+  const stage = $("stage");
+  if (!calm) {
+    stage.addEventListener("pointermove", e => {
+      const r = stage.getBoundingClientRect();
+      stage.style.setProperty("--mx", ((e.clientX - r.left) / r.width - .5) * 2);
+      stage.style.setProperty("--my", ((e.clientY - r.top) / r.height - .5) * 2);
+    });
+    stage.addEventListener("pointerleave", () => { stage.style.setProperty("--mx", 0); stage.style.setProperty("--my", 0); });
+    let k = 0;
+    const cycle = () => { [0,1,2].forEach(i => $("t" + i).classList.toggle("on", i === k % 3 || i === (k + 1) % 3)); k++; };
+    setTimeout(() => { cycle(); setInterval(cycle, 2200); }, 1400);
+  }
+
+  /* live sync diagram */
+  const dia = $("dia"), svg = $("wires");
+  const nodes = { s: [], t: [], hub: null };
+  S.forEach(([n, c], i) => { const b = document.createElement("button"); b.type = "button"; b.className = "chip src node"; b.innerHTML = `<span style="width:12px;height:12px;border-radius:6px;background:var(${c})"></span>${n}`; b.onclick = () => send(i, true); dia.appendChild(b); nodes.s.push(b); });
+  T.forEach(([n, c]) => { const d = document.createElement("span"); d.className = "chip node"; d.style.background = `var(${c})`; d.textContent = n; dia.appendChild(d); nodes.t.push(d); });
+  const hub = document.createElement("div"); hub.className = "node hub"; hub.innerHTML = '<img src="media/icon-192.png" alt="Readync">'; dia.appendChild(hub); nodes.hub = hub;
+  let P = {}, W = 0, H = 0;
+  const layout = () => {
+    W = dia.clientWidth; H = dia.clientHeight; const vert = W < 700;
+    const place = (el, x, y) => { el.style.left = x + "px"; el.style.top = y + "px"; return { x, y }; };
+    P.hub = place(hub, W / 2, H / 2);
+    P.s = nodes.s.map((el, i) => vert ? place(el, W * (i % 2 ? .72 : .28), 40 + i * 44) : place(el, W * .15, H * (.14 + i * .18)));
+    P.t = nodes.t.map((el, i) => vert ? place(el, W * (i % 2 ? .72 : .28), H - 40 - (5 - i) * 44) : place(el, W * .85, H * (.1 + i * .16)));
+    const path = (a, b) => vert ? [a, { x: a.x, y: (a.y + b.y) / 2 }, { x: b.x, y: (a.y + b.y) / 2 }, b] : [a, { x: (a.x + b.x) / 2, y: a.y }, { x: (a.x + b.x) / 2, y: b.y }, b];
+    P.inP = P.s.map(p => path(p, P.hub)); P.outP = P.t.map(p => path(P.hub, p));
+    const d = q => `M${q[0].x} ${q[0].y}C${q[1].x} ${q[1].y} ${q[2].x} ${q[2].y} ${q[3].x} ${q[3].y}`;
+    svg.innerHTML = [...P.inP, ...P.outP].map(q => `<path d="${d(q)}" fill="none" stroke="var(--line)" stroke-width="2.5"/>`).join("") + '<g id="dots"></g>';
+  };
+  new ResizeObserver(layout).observe(dia); layout();
+  const bez = (q, t) => { const m = 1 - t; return { x: m*m*m*q[0].x + 3*m*m*t*q[1].x + 3*m*t*t*q[2].x + t*t*t*q[3].x, y: m*m*m*q[0].y + 3*m*m*t*q[1].y + 3*m*t*t*q[2].y + t*t*t*q[3].y }; };
+  const ease = t => t * t * (3 - 2 * t);
+  let packets = [], visible = false, last = 0, auto = 0;
+  const send = (s, user) => { packets.push({ s, kind: user ? (packets.length % 3) : Math.floor(Math.random() * 3), t: 0, hit: false }); if (user) bump(nodes.s[s]); };
+  const bump = el => { el.classList.add("hit"); setTimeout(() => el.classList.remove("hit"), 260); };
+  const tick = now => {
+    const dt = Math.min(50, now - (last || now)) / 1000; last = now;
+    if (visible) {
+      auto += dt; if (auto > 1.1) { auto = 0; send(Math.floor(Math.random() * S.length)); }
+      let out = "", pulse = 0;
+      packets.forEach(p => {
+        p.t += dt / 1.6; const col = css(KIND[p.kind]);
+        if (p.t < .5) { const q = bez(P.inP[p.s], ease(p.t * 2)); out += `<circle cx="${q.x}" cy="${q.y}" r="8" fill="${col}"/>`; }
+        else { if (!p.hit) { p.hit = true; } pulse = Math.max(pulse, 1 - Math.abs(p.t - .5) * 8);
+          if (p.t < 1) P.outP.forEach(q => { const z = bez(q, ease((p.t - .5) * 2)); out += `<circle cx="${z.x}" cy="${z.y}" r="6" fill="${col}"/>`; });
+          else if (!p.landed) { p.landed = true; nodes.t.forEach(bump); } }
+      });
+      packets = packets.filter(p => p.t < 1.05);
+      const g = document.getElementById("dots"); if (g) g.innerHTML = out;
+      hub.style.setProperty("--pulse", Math.max(0, pulse));
+    }
+    requestAnimationFrame(tick);
+  };
+  new IntersectionObserver(es => es.forEach(e => visible = e.isIntersecting && !calm)).observe(dia);
+  if (!calm) requestAnimationFrame(tick);
+
+  /* the race */
+  const race = $("race");
+  const panel = (id, title, sub) => `<div class="panel" id="${id}"><h3>${title}</h3><p id="${id}s">${sub}</p>${T.map((t, i) => `<div class="row" data-i="${i}"><span class="chip" style="background:var(${t[1]})">${t[0]}</span><span class="box"></span><span class="ok">✓</span></div>`).join("")}<div class="tally" id="${id}t">0 of 6 done</div></div>`;
+  race.innerHTML = panel("hand", "By hand", "Open each app, find the book, type the page.") + panel("auto", "With Readync", "Just keep reading.");
+  let timers = [], startAt = 0, handEnd = 0, autoEnd = 0, raf = 0;
+  const clock = $("clock");
+  const showClock = () => { const now = performance.now(); const f = end => ((end || now) - startAt) / 1000; clock.innerHTML = `By hand: ${f(handEnd).toFixed(1)} s &nbsp; With Readync: ${f(autoEnd).toFixed(1)} s`; if (!handEnd) raf = requestAnimationFrame(showClock); };
+  const reset = () => { timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf); document.querySelectorAll(".row").forEach(r => { r.className = "row"; r.querySelector(".box").textContent = ""; }); $("auto").classList.remove("win"); $("handt").textContent = $("autot").textContent = "0 of 6 done"; $("autos").textContent = "Just keep reading."; handEnd = autoEnd = 0; };
+  const at = (ms, fn) => timers.push(setTimeout(fn, calm ? 0 : ms));
+  const run = () => {
+    reset(); startAt = performance.now(); showClock();
+    const rows = [...document.querySelectorAll("#hand .row")];
+    rows.forEach((r, i) => {
+      const t0 = 300 + i * 1500, box = r.querySelector(".box");
+      at(t0, () => r.classList.add("typing"));
+      "299".split("").forEach((ch, k) => at(t0 + 350 + k * 220, () => box.textContent += ch));
+      at(t0 + 1150, () => { r.classList.remove("typing"); r.classList.add("done"); $("handt").textContent = `${i + 1} of 6 done`; if (i === 5) { handEnd = performance.now(); $("handt").textContent = "6 of 6 done, finally"; } });
+    });
+    at(500, () => $("autos").textContent = "You turned to page 299.");
+    document.querySelectorAll("#auto .row").forEach((r, i) => at(700 + i * 60, () => { r.querySelector(".box").textContent = "299"; r.classList.add("done"); }));
+    at(1100, () => { autoEnd = performance.now(); $("auto").classList.add("win"); $("autot").textContent = "6 of 6 done, while you read"; });
+    $("go").textContent = "Race again";
+  };
+  $("go").onclick = run;
+  let raced = false;
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !raced) { raced = true; run(); } }), { threshold: .5 }).observe(race);
+
+  /* feature tour */
   const F = [
-    ["lib", "var(--red)", "Your library, in step", "What you're reading, the page you're on and how many days you've kept going."],
-    ["hl", "var(--yel)", "Every highlight, kept", "Highlights and notes from your e-reader or a photo of a paper page, searchable, and sent to Readwise, Notion, Obsidian and more."],
-    ["stats", "var(--teal)", "Stats that say something", "Pages this week, streaks, a timeline of every session and your year in reading."],
-    ["quib", "var(--pink)", "A quib a day", "Little things your reading says about you, each ending on a picture to share."],
-    ["era", "var(--blue)", "Your reading era", "What you've been reading lately, summed up with its covers."],
-    ["play", "var(--yel)", "Play with your shelf", "Find your book soulmate and open all 34 quibs."]
+    ["lib", "--red", "Your library, in step", "What you're reading, the page you're on and how many days you've kept going."],
+    ["hl", "--yel", "Every highlight, kept", "Highlights and notes from your e-reader or a photo of a paper page, searchable, and sent to Readwise, Notion, Obsidian and more."],
+    ["stats", "--teal", "Stats that say something", "Pages this week, streaks, a timeline of every session and your year in reading."],
+    ["quib", "--pink", "A quib a day", "Little things your reading says about you, each ending on a picture to share."],
+    ["era", "--blue", "Your reading era", "What you've been reading lately, summed up with its covers."],
+    ["play", "--yel", "Play with your shelf", "Find your book soulmate and open all 34 quibs."]
   ];
-  document.getElementById("feats").innerHTML = F.map(f => `<article class="feat"><div class="shot" style="--c:${f[1]}"><img src="media/${f[0]}.webp" alt="" loading="lazy"></div><div class="txt"><h3>${f[2]}</h3><p>${f[3]}</p></div></article>`).join("");
+  $("screens").innerHTML = F.map((f, i) => `<img src="media/${f[0]}.webp" alt="" class="${i ? "" : "on"}">`).join("");
+  $("steps").innerHTML = F.map((f, i) => `<div class="step${i ? "" : " on"}" data-i="${i}" style="--c:var(${f[1]})"><div class="bar"></div><h3>${f[2]}</h3><p>${f[3]}</p><img src="media/${f[0]}.webp" alt="${f[2]} screen" loading="lazy"></div>`).join("");
+  $("disc").style.setProperty("--c", `var(${F[0][1]})`);
+  const imgs = [...document.querySelectorAll("#screens img")], steps = [...document.querySelectorAll(".step")];
+  const tourIO = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; const i = +e.target.dataset.i;
+    steps.forEach((s, k) => s.classList.toggle("on", k === i)); imgs.forEach((m, k) => m.classList.toggle("on", k === i));
+    $("disc").style.setProperty("--c", `var(${F[i][1]})`);
+  }), { rootMargin: "-45% 0px -45% 0px" });
+  steps.forEach(s => tourIO.observe(s));
+  const rail = $("steps");
+  const go = dir => { const w = steps[0].getBoundingClientRect().width + 14; rail.scrollBy({ left: dir * w, behavior: calm ? "auto" : "smooth" }); };
+  $("prev").onclick = () => go(-1); $("next").onclick = () => go(1);
+  rail.addEventListener("keydown", e => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
 
+  /* works-with marquee */
+  const A = ["Hardcover","Goodreads","StoryGraph","Fable","Pagebound","Seekquel","LibraryThing","Literal","BookWyrm","Open Library","Readwise","Notion","Obsidian","Logseq","AnkiDroid","Threads","Bluesky","Mastodon"];
+  const B = ["CrossPoint","KOReader","Moon+ Reader","Librera","Kobo","PocketBook","Google Play Books","Readest","Audiobookshelf","Jellyfin","Plex","Kavita","Komga","Calibre-Web","Storytel","Readwise Reader"];
+  const inks = ["--red","--pink","--yel","--teal","--blue"];
+  const fill = (el, list, solid) => { const one = list.map((n, i) => `<span class="chip${solid ? "" : " src"}" style="${solid ? `background:var(${inks[i % 5]})` : ""}">${n}</span>`).join(""); el.innerHTML = one + `<span style="display:contents" aria-hidden="true">${one}</span>`; };
+  fill($("m1"), A, true); fill($("m2"), B, false);
+
+  /* FAQ */
   const Q = [
     ["Is Readync free?", "Yes. There are no ads, no subscription and nothing locked behind a paywall. It's made by one person and open source under the MIT licence."],
     ["Where are my passwords kept?", "On your phone. Readync talks to each tracker directly from your phone and only keeps the session token it needs."],
@@ -258,7 +466,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     ["How do I move to a new phone?", "Turn on Backups on a schedule with a password. On the new phone, pick Carry on from another phone's backup on the welcome screen and type the password."],
     ["Is there an iPhone version?", "Not at the moment. Readync is for Android 8.0 and up."]
   ];
-  document.getElementById("faqs").innerHTML = Q.map(q => `<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("");
+  $("faqs").innerHTML = Q.map(q => `<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("");
 }
 </script>
 
