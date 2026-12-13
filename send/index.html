@@ -172,9 +172,10 @@ async function send(file) {
   for (const li of $("steps").children) li.className = "";
   $("result").textContent = ""; $("resultNote").textContent = "";
   let at = "read";
+  let bytes = new Uint8Array(0);
   try {
     step("read", "on");
-    const bytes = new Uint8Array(await file.arrayBuffer());
+    bytes = new Uint8Array(await file.arrayBuffer());
     const p = await progressOf(bytes, store.get("name") || "Another device");
     step("read", "done"); at = "seal"; step("seal", "on");
     const text = await seal(p, store.get("key"));
@@ -189,7 +190,10 @@ async function send(file) {
   } catch (e) {
     step(at, "bad");
     $("result").textContent = at === "send" ? "Couldn't send it" : "Couldn't read that file";
-    $("resultNote").textContent = at === "send" ? "Check this device is online and try again." : (e && e.message ? e.message + ". " : "") + "Choose the .tachibk file Mihon made.";
+    const size = bytes.length ? ` (${(bytes.length / 1024).toFixed(bytes.length < 10240 ? 1 : 0)} KB, starts ${Array.from(bytes.slice(0, 4), (x) => x.toString(16).padStart(2, "0")).join(" ")})` : "";
+    $("resultNote").textContent = at === "send"
+      ? "Check this device is online and try again."
+      : (e && e.message ? e.message + size + ". " : "") + "Tap Choose a Mihon backup above and pick the .tachibk file from where Mihon saved it (often Downloads).";
   }
 }
 

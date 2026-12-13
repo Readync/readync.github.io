@@ -1,7 +1,7 @@
 // Send to Readync's worker: catches a Mihon backup shared to the installed app (Android's share
 // sheet posts it here), keeps it for the page, and keeps the page working offline.
 const SHARE = "readync-send-share";
-const SHELL = "readync-send-v1";
+const SHELL = "readync-send-v2";
 const FILES = ["./", "./index.html", "./mihon.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {
@@ -22,7 +22,9 @@ self.addEventListener("fetch", (e) => {
     e.respondWith((async () => {
       try {
         const form = await e.request.formData();
-        const file = form.getAll("backup").find((f) => f && typeof f !== "string");
+        // The backup, under its own name or whatever name the share used.
+        const files = [...form.values()].filter((f) => f && typeof f !== "string");
+        const file = form.getAll("backup").find((f) => f && typeof f !== "string" && f.size > 0) || files.find((f) => f.size > 0) || files[0];
         if (file) {
           const c = await caches.open(SHARE);
           await c.put(new URL("_shared", scope).href, new Response(file, { headers: { "X-Name": encodeURIComponent(file.name || "backup.tachibk") } }));

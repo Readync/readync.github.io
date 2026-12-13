@@ -66,7 +66,9 @@ async function gzip(bytes) {
  * issues you've started (read, part-way, or in your history). Throws when it isn't a backup.
  */
 export async function progressOf(bytes, from) {
-  const raw = await gunzipIfNeeded(bytes);
+  if (!bytes.length) throw new Error("The file arrived empty");
+  let raw;
+  try { raw = await gunzipIfNeeded(bytes); } catch { throw new Error("That file isn't a Mihon backup (it didn't unpack)"); }
   let top;
   try { top = fields(raw); } catch { throw new Error("That file isn't a Mihon backup"); }
   const series = [];
@@ -97,7 +99,7 @@ export async function progressOf(bytes, from) {
     if (tr.length) s.tr = tr;
     series.push(s);
   }
-  if (!top.has(1)) throw new Error("That file isn't a Mihon backup");
+  if (!top.has(1)) throw new Error(top.size ? "That backup has no library in it (keep Library entries ticked when you create it)" : "That file isn't a Mihon backup");
   return { v: 1, at: Date.now(), from: from || "Another device", s: series };
 }
 
