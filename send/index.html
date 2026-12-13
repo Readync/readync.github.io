@@ -76,7 +76,7 @@ input[type=text]{width:100%;font:500 16px Inter,sans-serif;padding:12px 14px;bor
   <!-- Paired. -->
   <section id="paired" hidden>
     <h1>Send to Readync</h1>
-    <p id="lead">Share a Mihon backup here and its reading reaches Readync on your phone.</p>
+    <p id="lead">Share a Mihon backup here from the Files app and its reading reaches Readync on your phone.</p>
 
     <div class="drop" id="drop">
       <b>Choose a Mihon backup</b>
@@ -104,10 +104,11 @@ input[type=text]{width:100%;font:500 16px Inter,sans-serif;padding:12px 14px;bor
     <div class="card">
       <p class="ui" style="font-weight:700;margin-bottom:4px">Each time you've read</p>
       <ol class="how" id="how">
-        <li>In Mihon: More › Settings › Data and storage › Create backup.</li>
-        <li>Tap <b>Share</b> on its “Backup created” notification.</li>
+        <li>In Mihon: More › Settings › Data and storage › Create backup, and save it in Downloads.</li>
+        <li>Open the Files app › Downloads, long-press the backup and tap <b>Share</b>.</li>
         <li>Pick <b>Send to Readync</b>. That's all.</li>
       </ol>
+      <p class="dim small">Sharing from Mihon's “Backup created” notification hands the file over empty on some devices, so share it from Files instead.</p>
       <p class="dim small" id="installHint">Send to Readync shows up in the share menu once it's on your Home screen: in Chrome, ⋮ › Add to Home screen (or Install app).</p>
     </div>
 
@@ -195,7 +196,7 @@ async function send(file) {
     if (!bytes.length && at === "read") {
       // Android sometimes hands a just-made file over empty; picking it reads it whole.
       $("result").textContent = "The share arrived empty";
-      $("resultNote").textContent = "Android passed the backup on without its contents. Pick it yourself instead: it's the newest .tachibk in Downloads (or Recent).";
+      $("resultNote").textContent = "Mihon's notification passed the backup on without its contents. Pick it here instead (the newest .tachibk in Downloads), or next time share it from the Files app.";
       $("pickRow").hidden = false;
       return;
     }

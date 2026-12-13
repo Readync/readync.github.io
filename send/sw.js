@@ -1,7 +1,7 @@
 // Send to Readync's worker: catches a Mihon backup shared to the installed app (Android's share
 // sheet posts it here), keeps it for the page, and keeps the page working offline.
 const SHARE = "readync-send-share";
-const SHELL = "readync-send-v3";
+const SHELL = "readync-send-v4";
 const FILES = ["./", "./index.html", "./mihon.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {
