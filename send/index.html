@@ -92,6 +92,7 @@ input[type=text]{width:100%;font:500 16px Inter,sans-serif;padding:12px 14px;bor
       </ol>
       <p class="result" id="result" aria-live="polite"></p>
       <p class="dim small" id="resultNote"></p>
+      <div class="row" id="pickRow" hidden><button class="go" id="pick">Pick the backup file</button></div>
     </div>
 
     <p class="dim small ui" id="last"></p>
@@ -170,7 +171,7 @@ async function send(file) {
   if (!paired()) return;
   $("progress").hidden = false;
   for (const li of $("steps").children) li.className = "";
-  $("result").textContent = ""; $("resultNote").textContent = "";
+  $("result").textContent = ""; $("resultNote").textContent = ""; $("pickRow").hidden = true;
   let at = "read";
   let bytes = new Uint8Array(0);
   try {
@@ -191,12 +192,20 @@ async function send(file) {
     step(at, "bad");
     $("result").textContent = at === "send" ? "Couldn't send it" : "Couldn't read that file";
     const size = bytes.length ? ` (${(bytes.length / 1024).toFixed(bytes.length < 10240 ? 1 : 0)} KB, starts ${Array.from(bytes.slice(0, 4), (x) => x.toString(16).padStart(2, "0")).join(" ")})` : "";
+    if (!bytes.length && at === "read") {
+      // Android sometimes hands a just-made file over empty; picking it reads it whole.
+      $("result").textContent = "The share arrived empty";
+      $("resultNote").textContent = "Android passed the backup on without its contents. Pick it yourself instead: it's the newest .tachibk in Downloads (or Recent).";
+      $("pickRow").hidden = false;
+      return;
+    }
     $("resultNote").textContent = at === "send"
       ? "Check this device is online and try again."
       : (e && e.message ? e.message + size + ". " : "") + "Tap Choose a Mihon backup above and pick the .tachibk file from where Mihon saved it (often Downloads).";
   }
 }
 
+$("pick").addEventListener("click", () => $("file").click());
 $("file").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) send(f); e.target.value = ""; });
 const zone = $("drop");
 zone.addEventListener("dragover", (e) => { e.preventDefault(); zone.classList.add("over"); });
