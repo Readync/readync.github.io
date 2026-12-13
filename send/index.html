@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Send to Readync</title>
+<meta name="description" content="Send your Mihon reading to Readync on your phone, sealed with a key only your devices have.">
+<meta name="theme-color" content="#1A1216">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../media/favicon.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=Literata:opsz,wght@7..72,400;7..72,500&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#F6EFE4;--bg2:#EDE3D4;--ink:#22161B;--dim:#6B5A60;--line:#D9CCBA;--red:#FF4F5E;--teal:#14917F;--yel:#FFBF1F;--ease:cubic-bezier(.16,1,.3,1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1A1216;--bg2:#251A1F;--ink:#F2E7D8;--dim:#B9A99A;--line:#3A2C32;--teal:#22C3B0}}
+:root[data-theme="dark"]{--bg:#1A1216;--bg2:#251A1F;--ink:#F2E7D8;--dim:#B9A99A;--line:#3A2C32;--teal:#22C3B0}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Literata,Georgia,serif;min-height:100dvh;display:flex;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 16px 40px}
+main{width:100%;max-width:440px}
+.mark{display:flex;align-items:center;gap:10px;font:700 13px/1 Inter,sans-serif;color:var(--dim);letter-spacing:.01em}
+.mark img{width:28px;height:28px;border-radius:8px}
+h1{font:900 clamp(40px,11vw,56px)/.98 "Bodoni Moda",Didot,Georgia,serif;font-optical-sizing:none;margin:22px 0 12px;letter-spacing:-.01em}
+p{margin:0 0 12px}
+.dim{color:var(--dim)}
+.small{font-size:14px}
+.ui{font-family:Inter,sans-serif}
+/* The drop: the one big thing on the page. */
+.drop{position:relative;margin:22px 0 14px;border:2px dashed var(--line);border-radius:22px;padding:26px 20px;text-align:center;background:var(--bg2);transition:border-color .3s var(--ease),transform .3s var(--ease)}
+.drop.over{border-color:var(--red);transform:scale(1.01)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.drop b{display:block;font:700 18px/1.3 Inter,sans-serif;margin-bottom:4px}
+.drop span{font-size:14px;color:var(--dim)}
+.drop:focus-within{outline:3px solid var(--red);outline-offset:3px}
+button{font:600 15px/1 Inter,sans-serif;border-radius:999px;padding:13px 20px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;min-height:44px}
+button.go{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.link{border:0;padding:10px 0;min-height:0;text-decoration:underline;text-underline-offset:3px;color:var(--dim);font-weight:500}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* What happened, step by step. */
+ol.steps{list-style:none;margin:18px 0;padding:0;font:500 15px/1.4 Inter,sans-serif}
+ol.steps li{display:flex;gap:12px;align-items:center;padding:7px 0;color:var(--dim);transition:color .25s}
+ol.steps li::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid var(--line);flex:none;transition:all .25s var(--ease)}
+ol.steps li.on{color:var(--ink)}
+ol.steps li.on::before{border-color:var(--yel);background:var(--yel);animation:pulse 1s infinite}
+ol.steps li.done{color:var(--ink)}
+ol.steps li.done::before{border-color:var(--teal);background:var(--teal)}
+ol.steps li.bad{color:var(--red)}
+ol.steps li.bad::before{border-color:var(--red);background:var(--red)}
+@keyframes pulse{50%{transform:scale(.7)}}
+.result{font:700 20px/1.35 Inter,sans-serif;margin:6px 0 4px}
+.card{border-top:1.5px solid var(--line);margin-top:26px;padding-top:18px}
+label{display:block;font:600 13px/1.4 Inter,sans-serif;color:var(--dim);margin-bottom:6px}
+input[type=text]{width:100%;font:500 16px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.how{counter-reset:s;list-style:none;padding:0;margin:8px 0 0}
+.how li{counter-increment:s;position:relative;padding-left:30px;margin:0 0 8px;font-size:15px}
+.how li::before{content:counter(s);position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--bg2);border:1.5px solid var(--line);font:700 12px/18px Inter,sans-serif;text-align:center}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="mark"><img src="icon-192.png" alt="">Readync</div>
+
+  <!-- Not paired yet. -->
+  <section id="unpaired" hidden>
+    <h1>Send to Readync</h1>
+    <p>Sends what you've read in Mihon on this device to Readync on your phone: manga and comics, down to the page.</p>
+    <p class="dim">This device isn't paired yet. In Readync on your phone, open Sync › Sources › Manga &amp; comics › Another device, tap Pair a device, and open the link it gives you here.</p>
+  </section>
+
+  <!-- Paired. -->
+  <section id="paired" hidden>
+    <h1>Send to Readync</h1>
+    <p id="lead">Share a Mihon backup here and its reading reaches Readync on your phone.</p>
+
+    <div class="drop" id="drop">
+      <b>Choose a Mihon backup</b>
+      <span>a .tachibk file</span>
+      <input type="file" id="file" accept=".tachibk,.gz,application/x-protobuf+gzip,application/gzip,application/octet-stream" aria-label="Choose a Mihon backup">
+    </div>
+
+    <div id="progress" hidden>
+      <ol class="steps" id="steps">
+        <li data-s="read">Reading the backup</li>
+        <li data-s="seal">Sealing it with your key</li>
+        <li data-s="send">Sending it to your phone</li>
+      </ol>
+      <p class="result" id="result" aria-live="polite"></p>
+      <p class="dim small" id="resultNote"></p>
+    </div>
+
+    <p class="dim small ui" id="last"></p>
+
+    <div class="row" id="installRow" hidden>
+      <button class="go" id="install">Add to Home screen</button>
+    </div>
+
+    <div class="card">
+      <p class="ui" style="font-weight:700;margin-bottom:4px">Each time you've read</p>
+      <ol class="how" id="how">
+        <li>In Mihon: More › Settings › Data and storage › Create backup.</li>
+        <li>Tap <b>Share</b> on its “Backup created” notification.</li>
+        <li>Pick <b>Send to Readync</b>. That's all.</li>
+      </ol>
+      <p class="dim small" id="installHint">Send to Readync shows up in the share menu once it's on your Home screen: in Chrome, ⋮ › Add to Home screen (or Install app).</p>
+    </div>
+
+    <div class="card">
+      <label for="name">This device's name in Readync</label>
+      <input type="text" id="name" maxlength="40" placeholder="Tablet" autocomplete="off">
+      <p class="dim small" style="margin-top:12px">Your reading is sealed on this device with a key only your two devices know, and passes through ntfy.sh, which can't read it and drops it within hours.</p>
+      <button class="link" id="unpair">Unpair this device</button>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+import { progressOf, seal, drop } from "./mihon.js";
+
+const $ = (id) => document.getElementById(id);
+const store = {
+  get(k) { try { return localStorage.getItem("rdy-send-" + k); } catch { return null; } },
+  set(k, v) { try { v == null ? localStorage.removeItem("rdy-send-" + k) : localStorage.setItem("rdy-send-" + k, v); } catch {} },
+};
+
+// Pairing: the link from Readync carries the topic and key after "#", which never leaves this device.
+function pairFromLink() {
+  if (!location.hash.includes("k=")) return;
+  const q = new URLSearchParams(location.hash.slice(1));
+  const t = q.get("t"), k = q.get("k");
+  if (t && k && /^[A-Za-z0-9_-]{8,64}$/.test(t) && /^[A-Za-z0-9_-]{40,48}$/.test(k)) {
+    store.set("topic", t); store.set("key", k);
+    store.set("relay", /^https:\/\//.test(q.get("r") || "") ? q.get("r") : "https://ntfy.sh");
+    store.set("justPaired", "1");
+  }
+  history.replaceState(null, "", location.pathname + location.search);
+}
+pairFromLink();
+addEventListener("hashchange", () => { pairFromLink(); render(); });
+
+const paired = () => store.get("topic") && store.get("key");
+
+function render() {
+  $("unpaired").hidden = !!paired();
+  $("paired").hidden = !paired();
+  $("name").value = store.get("name") || "";
+  const last = store.get("last");
+  if (last) {
+    const l = JSON.parse(last);
+    $("last").textContent = "Last sent " + new Date(l.at).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) + " · " + l.series + " series";
+  } else $("last").textContent = "";
+  if (store.get("justPaired")) {
+    $("lead").textContent = "Paired with your phone. Share a Mihon backup here and its reading reaches Readync.";
+    store.set("justPaired", null);
+  }
+}
+
+function step(name, state) {
+  for (const li of $("steps").children) {
+    if (li.dataset.s === name) li.className = state;
+  }
+}
+
+async function send(file) {
+  if (!paired()) return;
+  $("progress").hidden = false;
+  for (const li of $("steps").children) li.className = "";
+  $("result").textContent = ""; $("resultNote").textContent = "";
+  let at = "read";
+  try {
+    step("read", "on");
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const p = await progressOf(bytes, store.get("name") || "Another device");
+    step("read", "done"); at = "seal"; step("seal", "on");
+    const text = await seal(p, store.get("key"));
+    step("seal", "done"); at = "send"; step("send", "on");
+    await drop(store.get("relay") || "https://ntfy.sh", store.get("topic"), text);
+    step("send", "done");
+    const chapters = p.s.reduce((n, s) => n + s.ch.length, 0);
+    $("result").textContent = `Sent: ${p.s.length} series, ${chapters} chapters and issues`;
+    $("resultNote").textContent = "Readync brings it in the next time it checks: at once if it's open, else within 15 minutes.";
+    store.set("last", JSON.stringify({ at: Date.now(), series: p.s.length }));
+    render();
+  } catch (e) {
+    step(at, "bad");
+    $("result").textContent = at === "send" ? "Couldn't send it" : "Couldn't read that file";
+    $("resultNote").textContent = at === "send" ? "Check this device is online and try again." : (e && e.message ? e.message + ". " : "") + "Choose the .tachibk file Mihon made.";
+  }
+}
+
+$("file").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) send(f); e.target.value = ""; });
+const zone = $("drop");
+zone.addEventListener("dragover", (e) => { e.preventDefault(); zone.classList.add("over"); });
+zone.addEventListener("dragleave", () => zone.classList.remove("over"));
+zone.addEventListener("drop", (e) => { e.preventDefault(); zone.classList.remove("over"); const f = e.dataTransfer.files[0]; if (f) send(f); });
+$("name").addEventListener("change", (e) => store.set("name", e.target.value.trim() || null));
+$("unpair").addEventListener("click", () => {
+  for (const k of ["topic", "key", "relay", "last"]) store.set(k, null);
+  render();
+});
+
+// Installing: Chrome offers it when it can; else the hint says how.
+let installEvent = null;
+addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvent = e; $("installRow").hidden = false; });
+$("install").addEventListener("click", async () => { if (!installEvent) return; installEvent.prompt(); await installEvent.userChoice; installEvent = null; $("installRow").hidden = true; });
+if (matchMedia("(display-mode: standalone)").matches) $("installHint").hidden = true;
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+
+render();
+
+// A backup shared from Mihon: picked up from the worker and sent straight away.
+(async () => {
+  if (!new URLSearchParams(location.search).has("shared")) return;
+  history.replaceState(null, "", location.pathname);
+  try {
+    const c = await caches.open("readync-send-share");
+    const key = new URL("_shared", location.href).href;
+    const r = await c.match(key);
+    if (!r) return;
+    await c.delete(key);
+    const name = decodeURIComponent(r.headers.get("X-Name") || "backup.tachibk");
+    const file = new File([await r.blob()], name);
+    if (paired()) send(file);
+  } catch {}
+})();
+</script>
+</body>
+</html>
