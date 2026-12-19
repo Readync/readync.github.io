@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sync Calibre-Web with Literal: progress, dates and highlights | Readync</title>
+<meta name="description" content="How to sync Calibre-Web reading to Literal automatically on Android, with Readync (free and open source): progress, start and finish dates, ratings and highlights.">
+<link rel="canonical" href="https://readync.github.io/calibreweb-literal">
+<meta property="og:title" content="Sync Calibre-Web with Literal: progress, dates and highlights | Readync">
+<meta property="og:description" content="How to sync Calibre-Web reading to Literal automatically on Android, with Readync (free and open source): progress, start and finish dates, ratings and highlights.">
+<meta property="og:url" content="https://readync.github.io/calibreweb-literal">
+<meta property="og:image" content="https://readync.github.io/media/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/media/favicon-96.png" sizes="96x96">
+<link rel="apple-touch-icon" href="/media/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,900&family=Literata:opsz,wght@7..72,400;7..72,500&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6EFE4,#1A1216);--bg2:light-dark(#EDE3D4,#251A1F);--ink:light-dark(#22161B,#F2E7D8);--dim:light-dark(#6B5A60,#B9A99A);--line:light-dark(#D9CCBA,#3A2C32);--red:#FF4F5E;--yel:#FFBF1F;--teal:#22C3B0;--blue:#8EA2FF;--on:#1A1216}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Literata,Georgia,serif}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+nav{border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+nav a{display:inline-flex;align-items:center;gap:10px;font:900 24px "Bodoni Moda",Georgia,serif;text-decoration:none}
+nav img{width:30px;height:30px;border-radius:8px}
+main{max-width:46rem;margin:0 auto;padding:clamp(28px,6vw,64px) max(5vw,16px) 64px}
+.crumb{font:600 14px Inter,sans-serif;color:var(--dim)}
+.crumb a{color:var(--dim)}
+h1{font:900 clamp(36px,6vw,58px)/1.05 "Bodoni Moda",Georgia,serif;margin:.3em 0 .35em;letter-spacing:-.01em}
+h2{font:900 clamp(24px,3.4vw,32px)/1.15 "Bodoni Moda",Georgia,serif;margin:1.8em 0 .5em}
+.lede{font-size:clamp(19px,2vw,22px);color:var(--dim)}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 1.1em 3.2em}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:.1em;width:2.1em;height:2.1em;border-radius:50%;display:grid;place-items:center;background:var(--red);color:var(--on);font:800 15px Inter,sans-serif}
+ol.steps b{display:block;font-family:Inter,sans-serif;font-size:17px}
+.note{border-left:4px solid var(--teal);background:var(--bg2);padding:14px 18px;border-radius:0 10px 10px 0}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:999px;font:700 16px Inter,sans-serif;text-decoration:none;background:var(--red);color:var(--on);margin:8px 10px 0 0}
+.btn.ghost{background:none;border:2px solid var(--line);color:var(--ink)}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font:700 17px Inter,sans-serif}
+ul.more{padding-left:1.1em}
+footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);color:var(--dim);font-size:15px;text-align:center}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can Calibre-Web sync to Literal?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. With Readync on your Android phone, your Calibre-Web reading goes to Literal by itself: your progress, when you started, when you finished, and your rating and review."}}, {"@type": "Question", "name": "Does plain Calibre-Web work?", "acceptedAnswer": {"@type": "Answer", "text": "Not for places: only Calibre-Web Automated 3.1+ has KOReader sync."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Readync is free and open source, with no ads and nothing locked. Everything runs on your phone; nothing goes through a server of ours."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Readync", "item": "https://readync.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Setup guides", "item": "https://readync.github.io/guides"}, {"@type": "ListItem", "position": 3, "name": "Calibre-Web to Literal", "item": "https://readync.github.io/calibreweb-literal"}]}]</script>
+</head>
+<body>
+<nav><a href="/"><img src="/media/favicon.png" alt="">Readync</a></nav>
+<main>
+<p class="crumb"><a href="/">Readync</a> › <a href="/guides">Setup guides</a></p>
+<h1>Sync Calibre-Web with Literal</h1>
+<p class="lede">Calibre-Web Automated has a KOReader sync built in. Readync reads your place there and updates Literal for you.</p>
+<a class="btn" href="https://github.com/PrithirajN/Readync/releases/latest">Get Readync for Android</a><a class="btn ghost" href="https://github.com/PrithirajN/Readync">How it works</a>
+<h2>Set it up</h2>
+<ol class="steps"><li><b>Use Calibre-Web Automated 3.1+</b>Plain Calibre-Web has no KOReader sync; Calibre-Web Automated 3.1 or later does.</li><li><b>Add it to Readync</b>In Readync: Sync › Sources › Calibre-Web, with your server and your own Calibre-Web sign-in.</li><li><b>Link Literal</b>Sync › Trackers › Literal, and sign in. Confirm the first matches.</li><li><b>Read</b>Each sync goes on to Literal: your progress, when you started, when you finished.</li></ol>
+<h2>What goes to Literal</h2>
+<p>Readync keeps your progress on Literal both ways, your status, your rating (half stars too) and review, and your highlights as moments.</p>
+<p class="note">Books are known by the same document fingerprint KOReader uses, so nothing is matched by title.</p>
+<p>Use another tracker too? StoryGraph, Goodreads, Hardcover, Pagebound, Fable, LibraryThing, BookWyrm, Literal, Open Library, Seekquel and more are supported, and you can link one or several.</p>
+<h2>Questions</h2>
+<details><summary>Can Calibre-Web sync to Literal?</summary><p>Yes. With Readync on your Android phone, your Calibre-Web reading goes to Literal by itself: your progress, when you started, when you finished, and your rating and review.</p></details><details><summary>Does plain Calibre-Web work?</summary><p>Not for places: only Calibre-Web Automated 3.1+ has KOReader sync.</p></details><details><summary>Is it free?</summary><p>Yes. Readync is free and open source, with no ads and nothing locked. Everything runs on your phone; nothing goes through a server of ours.</p></details>
+<h2>Other setups</h2>
+<ul class="more"><li><a href="/koreader-literal">KOReader to Literal</a></li><li><a href="/kobo-literal">Kobo to Literal</a></li><li><a href="/crosspoint-literal">CrossPoint to Literal</a></li><li><a href="/audiobookshelf-literal">Audiobookshelf to Literal</a></li><li><a href="/moonreader-literal">Moon+ Reader to Literal</a></li><li><a href="/librera-literal">Librera to Literal</a></li><li><a href="/pocketbook-literal">PocketBook to Literal</a></li><li><a href="/readest-literal">Readest to Literal</a></li><li><a href="/playbooks-literal">Google Play Books to Literal</a></li><li><a href="/kavita-literal">Kavita to Literal</a></li><li><a href="/komga-literal">Komga to Literal</a></li><li><a href="/calibreweb-storygraph">Calibre-Web to StoryGraph</a></li><li><a href="/calibreweb-goodreads">Calibre-Web to Goodreads</a></li><li><a href="/calibreweb-hardcover">Calibre-Web to Hardcover</a></li><li><a href="/calibreweb-pagebound">Calibre-Web to Pagebound</a></li><li><a href="/calibreweb-fable">Calibre-Web to Fable</a></li><li><a href="/calibreweb-librarything">Calibre-Web to LibraryThing</a></li><li><a href="/calibreweb-bookwyrm">Calibre-Web to BookWyrm</a></li><li><a href="/calibreweb-openlibrary">Calibre-Web to Open Library</a></li><li><a href="/storytel-literal">Storytel to Literal</a></li><li><a href="/hoopla-literal">hoopla to Literal</a></li><li><a href="/everand-literal">Everand to Literal</a></li><li><a href="/guides">All setup guides</a></li></ul>
+</main>
+<footer>Readync is a free, open-source Android app (MIT licence). It isn't affiliated with any of the services it works with. <a href="https://github.com/PrithirajN/Readync">Source on GitHub</a></footer>
+</body>
+</html>
